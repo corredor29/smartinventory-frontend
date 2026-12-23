@@ -215,7 +215,7 @@ export const SupportFab = () => {
   useEffect(() => {
     if (historyLoaded) return;
     const sid = sessionId || localStorage.getItem(SESSION_KEY) || '';
-    if (!sid || !/^\d+$/.test(sid)) {
+    if (!sid) {
       setHistoryLoaded(true);
       return;
     }
