@@ -4,7 +4,7 @@ import type { ChatMessageDto } from "./signalR";
 export interface ChatMessageRequest {
   sessionId: string;
   message: string;
-  /** Si el cliente está logueado, ayuda a vincular la sesión al Customer. */
+  /** La API lo ignora: el cliente sale siempre del JWT. */
   customerId?: number | null;
 }
 
@@ -30,7 +30,7 @@ export interface ChatMessageResponse {
 
 /**
  * Envía un mensaje del cliente al chatbot y devuelve la respuesta del bot.
- * Si sessionId no es un número parseable (vacío / UUID), el backend crea una sesión nueva.
+ * sessionId es una llave firmada por el backend; si falta o no es válida, crea una sesión nueva.
  */
 export async function sendChatMessage(request: ChatMessageRequest): Promise<ChatMessageResponse> {
   const response = await httpClient.post<ChatMessageResponse>("/chat/message", request);

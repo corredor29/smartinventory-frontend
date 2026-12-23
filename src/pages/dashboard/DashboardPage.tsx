@@ -452,7 +452,6 @@ export const DashboardPage = () => {
   }, [categoryDtos, products]);
 
   const userRoleLower = user?.role?.toLowerCase();
-  const isAdmin = userRoleLower === 'admin';
   const isReadOnly = userRoleLower === 'asesor' || userRoleLower === 'operator';
 
   // ─── Filtros ─────────────────────────────────────────────────────────────────
